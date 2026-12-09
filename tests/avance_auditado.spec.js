@@ -21,9 +21,15 @@ for(const w of [1280,390])test(`cumplimiento auditado del POD a ${w}: global, ap
  const sum=host.locator('.pav-ind summary').first();await sum.focus();await sum.press('Enter');
  await expect(host.locator('.pav-calc li')).toHaveCount(4);
  await expect(host.locator('.pav-calc li').nth(2)).toContainText('19,8 %');
+ await expect(host.locator('.pav-ind').first().locator('.pav-res')).not.toHaveCount(0);
  await page.locator('#pav-search').fill('');
- await page.locator('#pav-dictamen').selectOption('No compatible');
- await expect(host.locator('.pav-ind')).toHaveCount(6);
+ await expect(host.locator('.pav-badge')).toHaveCount(0);
+ await expect(host.locator('.pav-ind').first().locator('.pav-who')).toContainText('Aportan:');
+ await page.locator('#pav-search').fill('Corpoamazonia');
+ await expect.poll(()=>host.locator('.pav-ind').count()).toBeGreaterThan(5);
+ await page.locator('#pav-search').fill('');
+ await expect(page.locator('#obs9-demo-catalogo')).toBeHidden();
+ await expect(page.locator('#obs9-ind-list')).toBeHidden();
  const ov=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1);expect(ov).toBe(true);
  for(const href of await host.locator('a').evaluateAll(as=>as.map(a=>a.href)))expect(new URL(href).hostname).toMatch(/^(drive|docs)\.google\.com$/);
  expect(errors).toEqual([]);

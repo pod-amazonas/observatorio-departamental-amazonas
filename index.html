@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/css/14-portada.css"/>
 <link rel="stylesheet" href="assets/css/15-geovisor-publico.css"/>
 <link rel="stylesheet" href="assets/css/16-avance-auditado.css"/>
+<link rel="stylesheet" href="assets/css/17-tablero.css"/>
 </head>
 <body>
 <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
@@ -222,17 +223,18 @@
 <div class="obs8-banner-copy">
 <span class="obs8-eyebrow"><span class="obs8-small-dot"></span> METAS E INDICADORES DEL POD</span>
 <h2>De las metas definidas a los resultados verificables.</h2>
-<p>Los avances se calcularán a partir de metas con evidencias revisadas y aprobadas. La matriz de indicadores es real; los resultados aún están pendientes de reporte.</p>
+<p>El avance de cada indicador se calcula con las acciones verificadas y sus evidencias documentales, y muestra quiénes aportaron a cada uno.</p>
 <a class="obs8-link-light" data-route="documentos-pod" href="#documentos-pod">Consultar documentos del POD <svg><use href="#i-arrow"></use></svg></a>
 </div>
 <div aria-hidden="true" class="obs8-banner-graphic"><div class="obs8-grid-lines"></div><div class="obs8-floating obs8-floating-a"><span></span><span></span><span></span><span></span><span></span></div><div class="obs8-ring"><div class="obs8-ring-mid"></div><div class="obs8-ring-center"><svg><use href="#i-chart"></use></svg></div></div></div>
 </div>
-<div class="obs9-notice"><svg><use href="#i-info"></use></svg><div><strong>Seguimiento del POD.</strong><p>Los indicadores y las metas proceden de la matriz del POD. Los avances se mostrarán cuando existan reportes revisados y publicados. Las cifras calculadas en el navegador no son oficiales.</p></div></div>
-<div class="obs12-connected" style="border:1px solid #cfe3ce;background:#f4faf3;border-radius:13px;padding:16px 18px;margin:14px 0 18px;color:#275a3b;font-size:13px;line-height:1.7">
+<div class="obs9-notice"><svg><use href="#i-info"></use></svg><div><strong>Seguimiento del POD.</strong><p>Los indicadores y las metas proceden de la matriz del POD. Los avances publicados corresponden al corte del 30 de septiembre de 2026 y se sustentan en evidencias documentales verificadas. No son cifras oficiales mientras no las apruebe la Gobernación.</p></div></div>
+<div hidden="" class="obs12-connected" style="border:1px solid #cfe3ce;background:#f4faf3;border-radius:13px;padding:16px 18px;margin:14px 0 18px;color:#275a3b;font-size:13px;line-height:1.7">
 <strong>57 indicadores y 59 metas:</strong> 56 indicadores tienen una meta y uno tiene tres. El cumplimiento de cada indicador se calcula promediando sus metas. El de cada apuesta se calcula promediando sus indicadores completos. <strong>Sin información</strong> no equivale a 0 %.
 </div>
 <div aria-label="Modo de consulta del módulo" class="obs9-tabs" role="group"><button aria-pressed="true" class="obs9-mode is-selected" id="obs9-public-tab" type="button">Vista ciudadana</button><button aria-pressed="false" class="obs9-mode" hidden="" id="obs9-admin-tab" type="button">Simular panel administrativo</button></div>
 <div id="obs9-public-panel">
+<section id="pod-tablero" aria-label="Tablero de avances del POD"></section>
 <section id="pod-avance-auditado" aria-label="Cumplimiento auditado del POD"></section>
 <section id="pod-reports-live" aria-labelledby="pod-reports-live-title" style="margin:16px 0 24px;padding:20px;border:1px solid #d6e4db;border-radius:12px;background:#fff">
   <div style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap">
@@ -244,6 +246,7 @@
   <div id="pod-live-list"></div>
 </section>
 
+<div hidden="" id="obs9-demo-catalogo" aria-hidden="true">
 <div aria-label="Resumen de los indicadores del POD" class="obs9-cards">
 <article class="obs9-card"><small>Indicadores de la matriz</small><strong id="obs9-total-ind">57</strong><span>Identificados por ID en columna J</span></article>
 <article class="obs9-card"><small>Metas distintas</small><strong id="obs9-total-goals">59</strong><span>Sin contar metas idénticas repetidas</span></article>
@@ -256,6 +259,7 @@
 <div class="obs9-title-row"><div><span class="obs8-overline">CATÁLOGO DE INDICADORES</span><h2>Indicadores y metas</h2></div><small>Cada indicador muestra metas, avance validado y enlaces a evidencias documentales cuando existan.</small></div>
 <div class="obs9-filterrow"><label class="obs9-srch"><span class="obs9-visually-hidden">Buscar indicadores</span><input autocomplete="off" id="obs9-search" placeholder="Buscar por indicador, código o meta..." type="search"/></label><label><span class="obs9-visually-hidden">Filtrar apuesta</span><select id="obs9-filter-apuesta"><option value="">Todas las apuestas</option></select></label><label><span class="obs9-visually-hidden">Filtrar disponibilidad</span><select id="obs9-filter-state"><option value="">Todos los estados</option><option value="completo">Cumplimiento validado con evidencias</option><option value="parcial">Avance parcial</option><option value="pendiente">Sin información</option><option value="sin-meta">Sin meta definida</option></select></label></div>
 <div class="obs9-catalog-grid"><div aria-live="polite" class="obs9-ind-list" id="obs9-ind-list"></div><article aria-live="polite" class="obs9-ind-detail" id="obs9-ind-detail"></article></div><p class="obs10-footer-note">Cada meta aprobada muestra sus evidencias consultables. El avance por indicador equivale al promedio simple de sus metas, y por apuesta equivale al promedio simple de sus indicadores completos. Los promedios parciales NO representan el cumplimiento total.</p>
+</div>
 </div>
 <div hidden="" id="obs9-admin-panel" inert aria-hidden="true">
 <div class="obs9-admin-header"><div><span class="obs8-overline">PROTOTIPO DE FLUJO ADMINISTRATIVO</span><h2>Gestión y revisión de avances</h2><p>Simula dos funciones diferenciadas: el gestor registra y envía avances con documentos; el revisor los aprueba o devuelve. Este selector de roles NO es un inicio de sesión seguro. Todas las acciones son locales.</p></div><span class="obs9-localflag">PRUEBA LOCAL · SIN AUTENTICACIÓN</span></div>
@@ -943,5 +947,6 @@
 <script defer="" src="assets/js/geovisor-publico58.js"></script><script defer src="assets/js/portada.js"></script>
 <script defer src="pod_reportes_publicos.js"></script>
 <script defer src="assets/js/pod_avance_2026.js"></script>
-<script defer src="assets/js/pod_avance_publicado.js"></script></body>
+<script defer src="assets/js/pod_avance_publicado.js"></script>
+<script defer src="assets/js/pod_tablero.js"></script></body>
 </html>

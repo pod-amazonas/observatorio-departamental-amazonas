@@ -40,6 +40,8 @@ for(const prefix of ['/','/observatorio-departamental-amazonas/'])test.describe(
   await page.addInitScript(({key,seed})=>localStorage.setItem(key,seed),{key,seed});
   const errors=[],writes=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.url())});await page.goto(prefix+'#avances-pod');
   expect(await page.evaluate(({prefix,key})=>{const s=[...document.scripts].find(s=>s.src?new URL(s.src).pathname.endsWith('/assets/js/seguimiento-pod.js'):s.textContent.includes("const KEY='"+key+"'"));return !!s&&!s.async&&!s.defer&&!s.type&&(!s.src||new URL(s.src).pathname===prefix+'assets/js/seguimiento-pod.js')},{prefix,key})).toBe(true);
+  // El catálogo de demostración sigue en el HTML pero oculto en la vista pública; se muestra solo para probar su lógica.
+  await page.evaluate(()=>{const d=document.getElementById('obs9-demo-catalogo');d.hidden=false;d.removeAttribute('aria-hidden')});
   const rows=page.locator('#obs9-ind-list > button'),detail=page.locator('#obs9-ind-detail'),search=page.locator('#obs9-search');
   await expect(rows).toHaveCount(57);await expect(page.locator('#obs9-apuestas > details')).toHaveCount(4);
   await expect(page.locator('#obs9-complete')).toHaveText('1 / 57');await expect(page.locator('#obs9-overall')).toHaveText('40 %');
