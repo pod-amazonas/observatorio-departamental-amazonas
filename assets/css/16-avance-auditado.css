@@ -28,8 +28,8 @@
 #pod-avance-auditado .pav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #pod-avance-auditado .pav-count{font-size:13px;color:#4d6b5b}
 #pod-avance-auditado .pav-ind{border-top:1px solid #e1eae2}
-#pod-avance-auditado .pav-ind summary{display:grid;grid-template-columns:38px 1fr 120px 110px;gap:12px;align-items:center;padding:12px 4px;cursor:pointer}
-#pod-avance-auditado .pav-ind summary:focus-visible{outline:3px solid #1f7a4c;outline-offset:2px}
+#pod-avance-auditado .pav-ind > summary{display:grid;grid-template-columns:38px 1fr 130px;gap:12px;align-items:center;padding:12px 4px;cursor:pointer}
+#pod-avance-auditado .pav-ind > summary:focus-visible{outline:3px solid #1f7a4c;outline-offset:2px}
 #pod-avance-auditado .pav-num{font-weight:700;color:#2f6b4f}
 #pod-avance-auditado .pav-name b{display:block}
 #pod-avance-auditado .pav-name small{font-size:12px;color:#5a7767}
@@ -49,9 +49,18 @@
 #pod-avance-auditado .pav-source{margin-top:18px;font-size:12px;color:#5a7767}
 @media (max-width:720px){
  #pod-avance-auditado{padding:16px}
- #pod-avance-auditado .pav-ind summary{grid-template-columns:32px 1fr;}
+ #pod-avance-auditado .pav-ind > summary{grid-template-columns:32px 1fr;}
  #pod-avance-auditado .pav-val,#pod-avance-auditado .pav-badge{grid-column:2}
  #pod-avance-auditado .pav-body{padding-left:8px;overflow-wrap:anywhere}
  #pod-avance-auditado .pav-table{font-size:12px}
 }
 #pod-avance-auditado .pav-docs a,#pod-avance-auditado .pav-source a,#pod-avance-auditado .pav-folder a{display:inline-block;color:#14562f;font-weight:600}
+#pod-avance-auditado .pav-name .pav-who{display:block;margin-top:3px;color:#2f6b4f}
+#pod-avance-auditado .pav-aport{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px}
+#pod-avance-auditado .pav-aport-g{padding:10px 12px;border:1px solid #e1eae2;border-radius:10px;background:#fafcfa}
+#pod-avance-auditado .pav-aport-g ul{margin:6px 0 0;padding-left:18px}
+#pod-avance-auditado .pav-docs li{margin-bottom:8px}
+#pod-avance-auditado .pav-res{margin:4px 0 2px}
+#pod-avance-auditado .pav-res summary{cursor:pointer;font-size:13px;color:#2f6b4f}
+#pod-avance-auditado .pav-res p{margin:6px 0;font-size:13px;color:#33493d}
+#pod-avance-auditado .pav-res summary:focus-visible{outline:3px solid #1f7a4c;outline-offset:2px}

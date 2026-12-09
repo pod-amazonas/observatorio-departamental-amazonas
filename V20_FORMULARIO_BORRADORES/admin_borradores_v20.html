@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -14,46 +13,66 @@ header h1{font-size:23px;margin:0 0 5px}
 header p{margin:0;color:#d8e9e2}
 main{max-width:1000px;margin:24px auto;padding:0 16px}
 .panel{background:white;border:1px solid #d6e4db;border-radius:12px;padding:22px;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 15px}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:14px 0 6px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
 input,select,textarea{font:inherit;width:100%;border:1px solid #bed3c5;padding:10px;border-radius:7px;background:#fff}
-textarea{min-height:110px}
+input[readonly]{background:#eef5f0;font-weight:700}
+input[aria-invalid="true"]{border-color:#b3261e;background:#fff5f4}
+textarea{min-height:90px}
 button{border:0;border-radius:7px;padding:11px 15px;background:#08634b;color:white;font:inherit;cursor:pointer;margin-top:12px}
 button.secondary{background:#e5efe8;color:#154b39}
 button.publish{background:#87520d}
+button.small{padding:6px 10px;margin-top:0;font-size:13px}
+button.danger{background:#fbe9e7;color:#8a2a1d}
 button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1f7a4c;outline-offset:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 .hidden{display:none}
 .note{font-size:13px;color:#547267}
 .status{white-space:pre-wrap;background:#eef5f0;padding:12px;border-radius:8px;margin-top:12px}
 .warning{background:#fff6df;padding:12px;border-radius:7px;color:#76531d}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta-pod{background:#f4faf6;border:1px solid #d6e4db;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:8px}
+.calc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.bar{flex:1;min-width:160px;height:12px;background:#e3ece4;border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:#1f7a4c;width:0}
+details.help{background:#f7fbf8;border:1px solid #d6e4db;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help li{margin:4px 0}
+.ev{border:1px solid #e1eae2;border-radius:10px;padding:12px;margin-top:10px;background:#fafcfa}
+.ev-h{display:flex;justify-content:space-between;align-items:center}
+.chips{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:6px}
+.chips li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:1px solid #e1eae2;border-radius:8px;font-size:14px;background:#fafcfa}
+.chips .empty{color:#6b8577;font-style:italic}
+.addrow{display:flex;gap:8px;align-items:flex-start}
+.addrow input{flex:1}
+.addrow button{margin-top:0}
 a{color:#075d47}
-@media(max-width:680px){.grid{grid-template-columns:1fr}}
+@media(max-width:680px){.grid,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>Observatorio Departamental del Amazonas</h1>
-<p>Administración POD | Registro y publicación de avances trimestrales</p>
+<p>Administración POD | Avance, evidencias y entidades aportantes por indicador</p>
 </header>
 
 <main>
 
 <div class="warning">
 <strong>Panel administrativo.</strong>
-Los borradores permanecen privados. Los reportes publicados
-podrán consultarse desde el Dashboard ciudadano.
-Verifica toda la información antes de publicar.
+Los borradores son privados. Un reporte solo se publica cuando el administrador lo revisa y escribe PUBLICAR.
+No cargues documentos con cédulas, teléfonos o correos personales.
 </div>
 
 <section class="panel">
-<h2>1. Acceso del administrador</h2>
-
+<h2>1. Acceso</h2>
 <div class="grid">
 <div>
-<label for="email">Correo</label>
+<label for="email">Correo de la Secretaría de Planeación</label>
 <input id="email" type="email" autocomplete="username">
 </div>
 <div>
@@ -61,621 +80,359 @@ Verifica toda la información antes de publicar.
 <input id="password" type="password" autocomplete="current-password">
 </div>
 </div>
-
 <div class="actions">
 <button id="login">Iniciar sesión</button>
 <button id="logout" class="secondary">Cerrar sesión</button>
 </div>
-
-<p class="note">
-<a href="recuperar_contrasena_v20.html">¿Olvidaste tu contraseña?</a>
-</p>
-
+<p class="note"><a href="recuperar_contrasena_v20.html">¿Olvidaste tu contraseña?</a></p>
 <div id="authStatus" class="status">Sin iniciar sesión.</div>
 </section>
 
 <section class="panel hidden" id="editor">
 
-<h2>2. Reporte trimestral del POD</h2>
-
-<div class="grid">
-<div>
-<label for="year">Año</label>
-<select id="year">
-<option>2026</option>
-<option>2027</option>
-<option>2028</option>
-<option>2029</option>
-</select>
-</div>
-<div>
-<label for="quarter">Trimestre</label>
-<select id="quarter">
-<option value="1">I</option>
-<option value="2">II</option>
-<option value="3" selected>III</option>
-<option value="4">IV</option>
-</select>
-</div>
-</div>
-
-<label for="indicador">Indicador oficial</label>
+<h2>2. Indicador y periodo</h2>
+<label for="indicador">Indicador del POD</label>
 <select id="indicador"></select>
 <p class="note" id="apuesta"></p>
+<div class="meta-pod" id="metaPod">Selecciona un indicador para ver su meta.</div>
+<div class="grid3">
+<div><label for="year">Año</label>
+<select id="year"><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select></div>
+<div><label for="quarter">Trimestre</label>
+<select id="quarter"><option value="1">I</option><option value="2">II</option><option value="3" selected>III</option><option value="4">IV</option></select></div>
+<div><label for="corte">Fecha de corte</label><input id="corte" type="date"></div>
+</div>
+<div class="actions"><button id="load" class="secondary">Buscar reporte de este periodo</button></div>
 
-<label for="corte">Fecha de corte</label>
-<input id="corte" type="date">
+<h2 style="margin-top:22px">3. Avance del indicador</h2>
+<div class="grid3">
+<div><label for="metaValor">Meta total del indicador</label><input id="metaValor" type="number" min="0" step="any" placeholder="Ej. 7"></div>
+<div><label for="unidad">Unidad de medida de la meta</label><input id="unidad" maxlength="80" placeholder="Ej. territorios indígenas"></div>
+<div><label for="logrado">Valor alcanzado acumulado</label><input id="logrado" type="number" min="0" step="any" placeholder="Ej. 2"></div>
+</div>
+<label for="avance">Porcentaje de avance (se calcula solo)</label>
+<input id="avance" type="number" readonly aria-describedby="calcText">
+<div class="calc"><div class="bar" aria-hidden="true"><span id="calcBar"></span></div><span id="calcText">Completa la meta y el valor alcanzado.</span></div>
 
-<label for="avance">Valor acumulado reportado</label>
-<input id="avance" type="number" min="0" step="any"
-placeholder="Valor numérico no negativo">
+<details class="help" open>
+<summary>¿Cómo asignar el porcentaje de avance?</summary>
+<ol>
+<li><strong>La meta del indicador es el 100 %.</strong> Escribe la cantidad total de la meta del POD en su unidad de medida (por ejemplo, 7 territorios indígenas registrados, 9 equipamientos educativos o 29.398 hectáreas).</li>
+<li><strong>Registra lo logrado a la fecha de corte</strong>, en la misma unidad y de forma acumulada desde el inicio del POD, no solo lo del trimestre.</li>
+<li><strong>El porcentaje se calcula así:</strong> valor alcanzado ÷ meta × 100, con un máximo de 100 %. Ejemplo: 2 de 9 equipamientos entregados = 22,2 %.</li>
+<li><strong>Si la meta es un documento o un plan (1 unidad)</strong>, usa etapas verificables: diagnóstico 0,25 · documento formulado 0,5 · documento adoptado 0,75 · en implementación 1. Escribe la etapa alcanzada en «Valor alcanzado» y explícala en las observaciones.</li>
+<li><strong>Si la meta es un porcentaje</strong> (por ejemplo, 70 % de la población capacitada), escribe 70 como meta y el porcentaje logrado como valor alcanzado.</li>
+<li><strong>Solo cuenta lo que demuestran las evidencias.</strong> Cada valor debe estar respaldado por al menos un documento del paso 5. Las acciones preparatorias (reuniones, estudios previos) se describen en las actividades, pero no suman al valor alcanzado si no producen el resultado que mide la meta.</li>
+</ol>
+</details>
 
-<p class="note">
-El porcentaje de cumplimiento no se calculará hasta validar
-las metas y fórmulas oficiales del indicador.
-</p>
-
-<label for="actividades">Actividades y resultados</label>
+<h2 style="margin-top:22px">4. Actividades y resultados</h2>
+<label for="actividades">Qué se hizo en el periodo y qué resultado produjo</label>
 <textarea id="actividades"></textarea>
-
 <label for="observaciones">Observaciones o limitaciones</label>
 <textarea id="observaciones"></textarea>
 
-<div class="panel" style="margin-top:15px;background:#f7fbf8">
-
-<h2>3. Evidencia documental en Google Drive</h2>
-
-<p class="note">
-Registra el título y el enlace del documento de soporte.
-Antes de publicar, comprueba que el documento está aprobado
-para consulta ciudadana y que sus permisos de Google Drive
-permiten el acceso previsto.
-</p>
-
-<label for="evidenciaTitulo">Título de la evidencia</label>
-<input id="evidenciaTitulo"
-placeholder="Ej. Informe de avance trimestral">
-
-<label for="evidenciaUrl">Enlace de Google Drive</label>
-<input id="evidenciaUrl" type="url"
-placeholder="https://drive.google.com/file/d/...">
-
-<p class="note">
-Este formulario permite editar una evidencia por reporte.
-Las evidencias adicionales existentes se conservarán.
-</p>
-
-<div id="evidenceStatus" class="status">
-Sin evidencia cargada.
-</div>
-</div>
-
+<h2 style="margin-top:22px">5. Documentos de evidencia</h2>
+<p class="note">Sube cada documento a la carpeta de evidencias del POD en Google Drive, compártelo como «Cualquier persona con el enlace» y pega aquí el enlace. Solo se aceptan enlaces HTTPS de drive.google.com o docs.google.com.</p>
 <div class="actions">
-<button id="load" class="secondary">
-Buscar reporte de este periodo
-</button>
+<button id="addEv" class="secondary small" type="button">+ Agregar documento</button>
+<button id="prefill" class="secondary small" type="button">Traer los documentos y entidades que ya muestra el observatorio</button>
+</div>
+<div id="evList"></div>
+<div id="evidenceStatus" class="status">Sin evidencias cargadas.</div>
+
+<h2 style="margin-top:22px">6. Entidades aportantes</h2>
+<p class="note">Registra quiénes aportaron al indicador según los documentos de evidencia: dependencias de la Gobernación y entidades, fundaciones, asociaciones u otras organizaciones aliadas.</p>
+<div class="grid">
+<div>
+<h3>Gobernación del Amazonas</h3>
+<ul class="chips" id="gobList"></ul>
+<div class="addrow"><input id="gobNew" list="catalogo" placeholder="Agregar dependencia" maxlength="160" aria-label="Agregar dependencia de la Gobernación"><button class="small" type="button" data-add="gobernacion">Agregar</button></div>
+</div>
+<div>
+<h3>Entidades y organizaciones aliadas</h3>
+<ul class="chips" id="aliList"></ul>
+<div class="addrow"><input id="aliNew" list="catalogo" placeholder="Agregar entidad u organización" maxlength="160" aria-label="Agregar entidad aliada"><button class="small" type="button" data-add="aliados">Agregar</button></div>
+</div>
+</div>
+<datalist id="catalogo"></datalist>
+<div id="entStatus" class="status">Sin entidades cargadas.</div>
+
+<h2 style="margin-top:22px">7. Guardar y publicar</h2>
+<div class="actions">
 <button id="save">Guardar borrador</button>
-<button id="publish" class="publish" disabled>
-Revisar y publicar reporte
-</button>
+<button id="publish" class="publish" disabled>Revisar y publicar reporte</button>
 </div>
-
-<div id="formStatus" class="status">
-Selecciona el indicador y el periodo.
-</div>
-
+<div id="formStatus" class="status">Selecciona el indicador y el periodo.</div>
 </section>
 
 <section class="panel">
-<h2>4. Estado y consulta ciudadana</h2>
-<p class="note">
-Los borradores se almacenan en Supabase y permanecen privados.
-La publicación requiere confirmación del administrador y
-está sujeta a las políticas RLS de la base de datos.
-</p>
-<p>
-<a href="https://pod-amazonas.github.io/observatorio-departamental-amazonas/"
-target="_blank" rel="noopener noreferrer">
-Abrir Observatorio público
-</a>
-</p>
+<h2>Consulta ciudadana</h2>
+<p class="note">Los reportes publicados aparecen en la sección Avances del POD del observatorio.</p>
+<p><a href="../index.html#avances-pod" target="_blank" rel="noopener noreferrer">Abrir el observatorio público</a></p>
 </section>
 
 </main>
 
 <script src="../vendor/supabase-2.118.0/supabase.js"></script>
 <script src="config_supabase.js"></script>
+<script src="../assets/js/pod_avance_2026.js"></script>
 
 <script>
 const $ = id => document.getElementById(id);
+const DATA = window.POD_AVANCE_2026 && Array.isArray(window.POD_AVANCE_2026.indicadores) ? window.POD_AVANCE_2026 : {indicadores:[]};
+const pub = new Map(DATA.indicadores.map(x=>[String(x.id),x]));
+const CALC_TAG = '[Cálculo del avance]';
 
-let client = null;
-let ids = new Map();
-let currentId = null;
-let loadedSnapshot = null;
-let busy = false;
+let client=null, ids=new Map(), currentId=null, loadedSnapshot=null, busy=false;
+let evidencias=[], aportantes={gobernacion:[],aliados:[]};
 
-function status(id,text){
-  $(id).textContent=text;
-}
+const status=(id,text)=>{$(id).textContent=text};
+const message=e=>e?.message||String(e);
+const el=(t,txt)=>{const e=document.createElement(t);if(txt!=null)e.textContent=String(txt);return e};
+const num=v=>v===''||v==null?null:Number(v);
+const fmt=v=>Number(v).toLocaleString('es-CO',{maximumFractionDigits:1});
 
-function message(error){
-  return error?.message || String(error);
-}
+function safeUrl(u){try{const x=new URL(String(u).trim());return x.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(x.hostname)?x.href:null}catch{return null}}
 
 function requireClient(){
-  if(!window.supabase){
-    throw Error('No se cargó la librería de Supabase');
-  }
-  if(!window.POD_CONFIG?.publishableKey?.startsWith('sb_publishable_')){
-    throw Error('Configura la clave pública de Supabase');
-  }
-  if(!client){
-    client=window.supabase.createClient(
-      window.POD_CONFIG.url,
-      window.POD_CONFIG.publishableKey,
-      {
-        auth:{
-          persistSession:false,
-          autoRefreshToken:false,
-          detectSessionInUrl:false
-        }
-      }
-    );
-  }
+  if(!window.supabase)throw Error('No se cargó la librería de Supabase');
+  if(!window.POD_CONFIG?.publishableKey?.startsWith('sb_publishable_'))throw Error('Configura la clave pública de Supabase');
+  if(!client)client=window.supabase.createClient(window.POD_CONFIG.url,window.POD_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
   return client;
 }
 
-function setBusy(value){
-  busy=value;
-  ['login','logout','load','save'].forEach(id=>{
-    $(id).disabled=value;
-  });
-  updatePublishButton();
-}
+function setBusy(v){busy=v;['login','logout','load','save'].forEach(id=>{$(id).disabled=v});updatePublishButton()}
+function updatePublishButton(){$('publish').disabled=busy||currentId===null||loadedSnapshot===null||loadedSnapshot!==JSON.stringify(formValues())}
+function resetPublication(){currentId=null;loadedSnapshot=null;updatePublishButton()}
 
-function updatePublishButton(){
-  $('publish').disabled=
-    busy ||
-    currentId===null ||
-    loadedSnapshot===null ||
-    loadedSnapshot!==JSON.stringify(formValues());
+/* Cálculo del porcentaje: la meta del indicador es el 100 % */
+function calcPct(){
+  const m=num($('metaValor').value),l=num($('logrado').value);
+  if(m===null||l===null||!Number.isFinite(m)||!Number.isFinite(l)||m<=0||l<0){$('avance').value='';$('calcBar').style.width='0';status('calcText','Completa la meta y el valor alcanzado.');return null}
+  const p=Math.min(100,Math.round(l/m*1000)/10);
+  $('avance').value=p;$('calcBar').style.width=p+'%';
+  status('calcText',fmt(l)+' de '+fmt(m)+' '+($('unidad').value.trim()||'unidades')+' = '+fmt(p)+' %'+(l>m?' (se limita al 100 %)':''));
+  return p;
 }
+['metaValor','logrado','unidad'].forEach(id=>$(id).addEventListener('input',()=>{calcPct();updatePublishButton()}));
 
-function resetPublication(){
-  currentId=null;
-  loadedSnapshot=null;
-  updatePublishButton();
+function calcLine(){const m=$('metaValor').value.trim(),l=$('logrado').value.trim();if(!m&&!l)return '';return CALC_TAG+' Meta: '+m+' '+$('unidad').value.trim()+' · Valor alcanzado: '+l+' · Avance: '+($('avance').value||'—')+' %'}
+function parseCalc(text){
+  const t=String(text||'');const i=t.lastIndexOf(CALC_TAG);
+  if(i<0)return {obs:t,meta:'',unidad:'',logrado:''};
+  const m=t.slice(i).match(/Meta:\s*([\d.,]+)\s*(.*?)\s*·\s*Valor alcanzado:\s*([\d.,]+)/);
+  return {obs:t.slice(0,i).replace(/\s+$/,''),meta:m?m[1]:'',unidad:m?m[2]:'',logrado:m?m[3]:''};
 }
 
 function formValues(){
+  const obs=$('observaciones').value.trim(),cl=calcLine();
   return {
-    indicador_id:Number($('indicador').value),
-    anio:Number($('year').value),
-    trimestre:Number($('quarter').value),
-    avance_acumulado:$('avance').value.trim()===''?
-      null:Number($('avance').value),
+    indicador_id:Number($('indicador').value),anio:Number($('year').value),trimestre:Number($('quarter').value),
+    avance_acumulado:$('avance').value===''?null:Number($('avance').value),
     actividades:$('actividades').value.trim()||null,
-    observaciones:$('observaciones').value.trim()||null,
+    observaciones:[obs,cl].filter(Boolean).join('\n\n')||null,
     fecha_corte:$('corte').value||null,
-    evidencia_titulo:$('evidenciaTitulo').value.trim(),
-    evidencia_url:$('evidenciaUrl').value.trim()
+    evidencias:evidencias.map(e=>({titulo:e.titulo.trim(),url_drive:e.url.trim()})),
+    aportantes:JSON.parse(JSON.stringify(aportantes))
   };
 }
 
-function markClean(reportId){
-  currentId=reportId;
-  loadedSnapshot=JSON.stringify(formValues());
-  updatePublishButton();
+/* Meta del POD y catálogo de entidades, desde los datos publicados del observatorio */
+function updateIndicator(){
+  const r=ids.get($('indicador').value),p=pub.get($('indicador').value);
+  status('apuesta',r?'Apuesta: '+(p?.apuesta||r.apuesta_id||''):'');
+  $('metaPod').replaceChildren(el('strong','Situación frente a la meta del POD: '),document.createTextNode((p?.meta)||'Consulta la meta en la matriz del POD.'));
+  const cat=new Set();DATA.indicadores.forEach(x=>{const a=x.aportantes||{};[...(a.gobernacion||[]),...(a.aliados||[])].forEach(n=>cat.add(n))});
+  $('catalogo').replaceChildren(...[...cat].sort((a,b)=>a.localeCompare(b,'es')).map(n=>{const o=el('option');o.value=n;return o}));
 }
 
-function clearFields(){
-  ['avance','corte','actividades','observaciones',
-   'evidenciaTitulo','evidenciaUrl'].forEach(id=>{
-    $(id).value='';
+/* Evidencias */
+function renderEvidencias(){
+  const box=$('evList');box.replaceChildren();
+  evidencias.forEach((e,i)=>{
+    const c=el('div');c.className='ev';
+    const h=el('div');h.className='ev-h';h.append(el('strong','Documento '+(i+1)));
+    const rm=el('button','Quitar');rm.type='button';rm.className='small danger';rm.onclick=()=>{evidencias.splice(i,1);renderEvidencias();updatePublishButton()};h.append(rm);c.append(h);
+    const t=el('input');t.maxLength=200;t.value=e.titulo;t.id='evt'+i;const lt=el('label','Título visible para la ciudadanía');lt.htmlFor=t.id;t.oninput=()=>{e.titulo=t.value;updatePublishButton()};
+    const u=el('input');u.type='url';u.id='evu'+i;const lu=el('label','Enlace de Google Drive');lu.htmlFor=u.id;u.placeholder='https://drive.google.com/file/d/…/view';u.value=e.url;
+    const msg=el('p');msg.className='note';
+    const chk=()=>{const ok=!u.value.trim()||!!safeUrl(u.value);u.setAttribute('aria-invalid',ok?'false':'true');msg.textContent=ok?'':'El enlace debe ser HTTPS de drive.google.com o docs.google.com.'};
+    u.oninput=()=>{e.url=u.value;chk();updatePublishButton()};chk();
+    c.append(lt,t,lu,u,msg);box.append(c);
   });
-  resetPublication();
-  status('evidenceStatus','Sin evidencia cargada.');
-  status('formStatus','Periodo seleccionado. Busca el borrador antes de guardar.');
+  status('evidenceStatus',evidencias.length?evidencias.length+' documento(s) en el formulario.':'Sin evidencias cargadas.');
+}
+$('addEv').onclick=()=>{evidencias.push({titulo:'',url:''});renderEvidencias();updatePublishButton()};
+function validarEvidencias(){
+  const out=[];
+  for(const [i,e] of evidencias.entries()){
+    const t=e.titulo.trim(),u=e.url.trim();
+    if(!t&&!u)continue;
+    if(!t||!u)throw Error('Completa título y enlace del documento '+(i+1)+'.');
+    const s=safeUrl(u);if(!s)throw Error('El enlace del documento '+(i+1)+' debe ser HTTPS de Google Drive o Docs.');
+    out.push({titulo:t,url_drive:s});
+  }
+  return out;
+}
+
+/* Entidades aportantes */
+function renderAportantes(){
+  [['gobernacion','gobList'],['aliados','aliList']].forEach(([k,id])=>{
+    const ul=$(id);ul.replaceChildren();
+    aportantes[k].forEach((n,i)=>{const li=el('li');li.append(el('span',n));const b=el('button','×');b.type='button';b.className='small danger';b.setAttribute('aria-label','Quitar '+n);b.onclick=()=>{aportantes[k].splice(i,1);renderAportantes();updatePublishButton()};li.append(b);ul.append(li)});
+    if(!aportantes[k].length){const li=el('li','Sin registros');li.className='empty';ul.append(li)}
+  });
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.add,inp=$(k==='gobernacion'?'gobNew':'aliNew'),v=inp.value.trim().replace(/\s+/g,' ');
+  if(!v)return status('entStatus','Escribe el nombre de la entidad.');
+  if(aportantes[k].includes(v))return status('entStatus','Esa entidad ya está registrada.');
+  aportantes[k].push(v);inp.value='';renderAportantes();updatePublishButton();status('entStatus','Entidad agregada. Recuerda guardar el borrador.');
+});
+
+$('prefill').onclick=()=>{
+  const p=pub.get($('indicador').value);if(!p)return status('evidenceStatus','El observatorio no tiene datos publicados para este indicador.');
+  const have=new Set(evidencias.map(e=>e.url.trim()));
+  (p.evidencias||[]).filter(e=>e.url&&!have.has(e.url)).forEach(e=>evidencias.push({titulo:e.titulo||'',url:e.url}));
+  const a=p.aportantes||{};['gobernacion','aliados'].forEach(k=>(a[k]||[]).forEach(n=>{if(!aportantes[k].includes(n))aportantes[k].push(n)}));
+  renderEvidencias();renderAportantes();updatePublishButton();status('entStatus','Se trajeron los datos que muestra hoy el observatorio. Revísalos antes de guardar.');
+};
+
+function clearFields(){
+  ['corte','actividades','observaciones','metaValor','unidad','logrado'].forEach(id=>{$(id).value=''});
+  evidencias=[];aportantes={gobernacion:[],aliados:[]};calcPct();renderEvidencias();renderAportantes();
+  resetPublication();status('formStatus','Periodo seleccionado. Busca el reporte antes de guardar.');status('entStatus','Sin entidades cargadas.');
 }
 
 async function loadCatalog(){
-  const db=requireClient();
-  const {data,error}=await db.from('pod_indicadores')
-    .select('id,nombre,apuesta_id')
-    .order('id');
-
+  const {data,error}=await requireClient().from('pod_indicadores').select('id,nombre,apuesta_id').order('id');
   if(error)throw error;
-  if(data.length!==57){
-    throw Error('Catálogo incompleto: '+data.length+' indicadores');
-  }
-
-  const sel=$('indicador');
-  sel.innerHTML='';
-  ids.clear();
-
-  for(const r of data){
-    ids.set(String(r.id),r);
-    const op=document.createElement('option');
-    op.value=r.id;
-    op.textContent=r.id+' — '+r.nombre;
-    sel.append(op);
-  }
-
-  updateApuesta();
+  if(data.length!==57)throw Error('Catálogo incompleto: '+data.length+' indicadores');
+  const sel=$('indicador');sel.replaceChildren();ids.clear();
+  for(const r of data){ids.set(String(r.id),r);const op=el('option',r.id+' — '+r.nombre);op.value=r.id;sel.append(op)}
+  updateIndicator();
 }
-
-function updateApuesta(){
-  $('apuesta').textContent=
-    'Apuesta ID: '+(ids.get($('indicador').value)?.apuesta_id??'');
-}
-
-$('indicador').onchange=()=>{
-  updateApuesta();
-  clearFields();
-};
-
+$('indicador').onchange=()=>{updateIndicator();clearFields()};
 $('year').onchange=$('quarter').onchange=clearFields;
-
-['avance','corte','actividades','observaciones',
- 'evidenciaTitulo','evidenciaUrl'].forEach(id=>{
-  $(id).addEventListener('input',updatePublishButton);
-  $(id).addEventListener('change',updatePublishButton);
-});
+['corte','actividades','observaciones'].forEach(id=>{$(id).addEventListener('input',updatePublishButton);$(id).addEventListener('change',updatePublishButton)});
 
 $('login').onclick=async()=>{
   setBusy(true);
   try{
-    const db=requireClient();
-    const {data,error}=await db.auth.signInWithPassword({
-      email:$('email').value.trim(),
-      password:$('password').value
-    });
+    const {data,error}=await requireClient().auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
     $('password').value='';
     if(error)throw error;
     if(!data.user)throw Error('No se pudo autenticar');
-
-    await loadCatalog();
-    clearFields();
-    $('editor').classList.remove('hidden');
-    status('authStatus','Sesión iniciada correctamente.');
-  }catch(e){
-    $('editor').classList.add('hidden');
-    status('authStatus','Error: '+message(e));
-  }finally{
-    $('password').value='';
-    setBusy(false);
-  }
+    await loadCatalog();clearFields();$('editor').classList.remove('hidden');status('authStatus','Sesión iniciada correctamente.');
+  }catch(e){$('editor').classList.add('hidden');status('authStatus','Error: '+message(e))}
+  finally{$('password').value='';setBusy(false)}
 };
-
 $('logout').onclick=async()=>{
   setBusy(true);
-  try{
-    if(client)await client.auth.signOut();
-    $('editor').classList.add('hidden');
-    clearFields();
-    status('authStatus','Sesión cerrada.');
-  }catch(e){
-    status('authStatus','Error: '+message(e));
-  }finally{
-    setBusy(false);
-  }
+  try{if(client)await client.auth.signOut();$('editor').classList.add('hidden');clearFields();status('authStatus','Sesión cerrada.')}
+  catch(e){status('authStatus','Error: '+message(e))}finally{setBusy(false)}
 };
 
 async function findRow(){
-  const {data,error}=await requireClient()
-    .from('pod_reportes')
-    .select('id,estado,avance_acumulado,actividades,observaciones,fecha_corte')
-    .eq('indicador_id',Number($('indicador').value))
-    .eq('anio',Number($('year').value))
-    .eq('trimestre',Number($('quarter').value))
-    .maybeSingle();
-
-  if(error)throw error;
-  return data;
+  const {data,error}=await requireClient().from('pod_reportes').select('id,estado,avance_acumulado,actividades,observaciones,fecha_corte')
+    .eq('indicador_id',Number($('indicador').value)).eq('anio',Number($('year').value)).eq('trimestre',Number($('quarter').value)).maybeSingle();
+  if(error)throw error;return data;
 }
-
 async function getEvidences(reportId){
-  const {data,error}=await requireClient()
-    .from('pod_evidencias')
-    .select('id,titulo,url_drive')
-    .eq('reporte_id',reportId)
-    .order('id');
-
-  if(error)throw error;
-  return data||[];
+  const {data,error}=await requireClient().from('pod_evidencias').select('id,titulo,url_drive').eq('reporte_id',reportId).order('id');
+  if(error)throw error;return data||[];
 }
-
-async function loadEvidence(reportId){
-  const rows=await getEvidences(reportId);
-  const ev=rows[0];
-
-  $('evidenciaTitulo').value=ev?.titulo??'';
-  $('evidenciaUrl').value=ev?.url_drive??'';
-
-  status('evidenceStatus',
-    rows.length>1?
-    'Existen varias evidencias. Se muestra la primera; las demás se conservan.':
-    ev?'Evidencia recuperada desde Supabase.':
-    'Este borrador no tiene evidencia.'
-  );
-
-  return rows;
+/* Entidades aportantes: tabla pod_aportantes, pendiente de la migración propuesta en docs/panel_aportantes. */
+async function getAportantes(reportId){
+  const {data,error}=await requireClient().from('pod_aportantes').select('id,nombre,tipo').eq('reporte_id',reportId).order('id');
+  if(error)return {error};
+  const a={gobernacion:[],aliados:[]};(data||[]).forEach(r=>{(r.tipo==='gobernacion'?a.gobernacion:a.aliados).push(r.nombre)});return {data:a};
 }
-
-function validarEvidencia(){
-  const titulo=$('evidenciaTitulo').value.trim();
-  const url=$('evidenciaUrl').value.trim();
-
-  if(!titulo&&!url)return null;
-  if(!titulo||!url){
-    throw Error('Completa título y enlace de evidencia.');
+async function saveEvidences(reportId){
+  const nuevas=validarEvidencias(),db=requireClient(),existing=await getEvidences(reportId);
+  for(let i=0;i<Math.max(nuevas.length,existing.length);i++){
+    let q;
+    if(i<nuevas.length&&i<existing.length)q=db.from('pod_evidencias').update(nuevas[i]).eq('id',existing[i].id);
+    else if(i<nuevas.length)q=db.from('pod_evidencias').insert({...nuevas[i],reporte_id:reportId});
+    else q=db.from('pod_evidencias').delete().eq('id',existing[i].id);
+    const {error}=await q;if(error)throw error;
   }
-
-  let u;
-  try{
-    u=new URL(url);
-  }catch{
-    throw Error('Enlace de evidencia inválido.');
-  }
-
-  if(u.protocol!=='https:' ||
-     !['drive.google.com','docs.google.com'].includes(u.hostname)){
-    throw Error('El enlace debe ser HTTPS de Google Drive o Docs.');
-  }
-
-  return {titulo,url_drive:url};
+  status('evidenceStatus',nuevas.length+' documento(s) guardado(s) en la base de datos.');
 }
-
-async function saveEvidence(reportId){
-  const ev=validarEvidencia();
+async function saveAportantes(reportId){
   const db=requireClient();
-  const existing=await getEvidences(reportId);
-
-  if(!ev){
-    status('evidenceStatus',
-      existing.length?
-      'Se conservan las evidencias existentes.':
-      'Sin evidencia en este borrador.'
-    );
-    return;
-  }
-
-  const query=existing.length?
-    db.from('pod_evidencias')
-      .update(ev)
-      .eq('id',existing[0].id):
-    db.from('pod_evidencias')
-      .insert({...ev,reporte_id:reportId});
-
-  const {error}=await query;
-  if(error)throw error;
-
-  status('evidenceStatus','Evidencia guardada en Supabase.');
+  const del=await db.from('pod_aportantes').delete().eq('reporte_id',reportId);
+  if(del.error){status('entStatus','Las entidades no se guardaron: la base de datos todavía no tiene la tabla de aportantes (ver la migración propuesta). El resto del reporte sí se guardó.');return false}
+  const rows=[...aportantes.gobernacion.map(n=>({reporte_id:reportId,nombre:n,tipo:'gobernacion'})),...aportantes.aliados.map(n=>({reporte_id:reportId,nombre:n,tipo:'aliado'}))];
+  if(rows.length){const {error}=await db.from('pod_aportantes').insert(rows);if(error)throw error}
+  status('entStatus',rows.length+' entidad(es) guardada(s).');return true;
 }
 
 async function loadReport(){
   resetPublication();
-
   const r=await findRow();
-
-  if(!r){
-    clearFields();
-    status('formStatus','No existe reporte para este periodo. Puedes crear un borrador.');
-    return;
-  }
-
-  $('avance').value=r.avance_acumulado??'';
-  $('actividades').value=r.actividades??'';
-  $('observaciones').value=r.observaciones??'';
-  $('corte').value=r.fecha_corte??'';
-
-  await loadEvidence(r.id);
-
-  if(r.estado!=='borrador'){
-    resetPublication();
-    status('formStatus',
-      'Este reporte ya está publicado. No se puede editar desde este formulario.'
-    );
-    return;
-  }
-
-  markClean(r.id);
-  status('formStatus',
-    'Borrador recuperado (ID '+r.id+'). Puedes editarlo o revisarlo para publicar.'
-  );
+  if(!r){clearFields();status('formStatus','No existe reporte para este periodo. Puedes crear un borrador.');return}
+  const c=parseCalc(r.observaciones);
+  $('actividades').value=r.actividades??'';$('observaciones').value=c.obs;$('corte').value=r.fecha_corte??'';
+  $('metaValor').value=c.meta.replace(',','.');$('unidad').value=c.unidad;$('logrado').value=c.logrado.replace(',','.');
+  if(calcPct()===null&&r.avance_acumulado!=null)$('avance').value=r.avance_acumulado;
+  evidencias=(await getEvidences(r.id)).map(e=>({titulo:e.titulo||'',url:e.url_drive||''}));renderEvidencias();
+  const ap=await getAportantes(r.id);
+  if(ap.error){aportantes={gobernacion:[],aliados:[]};status('entStatus','La tabla de aportantes aún no existe en la base de datos. Puedes registrarlas, pero no se guardarán hasta aplicar la migración propuesta.')}
+  else{aportantes=ap.data;status('entStatus',(aportantes.gobernacion.length+aportantes.aliados.length)+' entidad(es) recuperada(s).')}
+  renderAportantes();
+  if(r.estado!=='borrador'){resetPublication();status('formStatus','Este reporte ya está publicado. No se puede editar desde este formulario.');return}
+  currentId=r.id;loadedSnapshot=JSON.stringify(formValues());updatePublishButton();
+  status('formStatus','Borrador recuperado (ID '+r.id+'). Puedes editarlo o revisarlo para publicar.');
 }
-
-$('load').onclick=async()=>{
-  setBusy(true);
-  try{
-    await loadReport();
-  }catch(e){
-    resetPublication();
-    status('formStatus','Error: '+message(e));
-  }finally{
-    setBusy(false);
-  }
-};
+$('load').onclick=async()=>{setBusy(true);try{await loadReport()}catch(e){resetPublication();status('formStatus','Error: '+message(e))}finally{setBusy(false)}};
 
 $('save').onclick=async()=>{
-  setBusy(true);
-  resetPublication();
-
+  setBusy(true);resetPublication();
   try{
     const r=await findRow();
-    if(r?.estado==='publicado'){
-      throw Error('El reporte ya está publicado y no se modificará.');
-    }
-
-    validarEvidencia();
+    if(r?.estado==='publicado')throw Error('El reporte ya está publicado y no se modificará.');
+    validarEvidencias();
     const v=formValues();
-
-    if(v.avance_acumulado!==null &&
-       (!Number.isFinite(v.avance_acumulado) || v.avance_acumulado<0)){
-      throw Error('El avance debe ser no negativo.');
-    }
-
-    const row={
-      indicador_id:v.indicador_id,
-      anio:v.anio,
-      trimestre:v.trimestre,
-      avance_acumulado:v.avance_acumulado,
-      actividades:v.actividades,
-      observaciones:v.observaciones,
-      fecha_corte:v.fecha_corte,
-      estado:'borrador',
-      actualizado_en:new Date().toISOString()
-    };
-
+    if(v.avance_acumulado!==null&&(!Number.isFinite(v.avance_acumulado)||v.avance_acumulado<0||v.avance_acumulado>100))throw Error('El avance debe estar entre 0 y 100 %.');
+    const row={indicador_id:v.indicador_id,anio:v.anio,trimestre:v.trimestre,avance_acumulado:v.avance_acumulado,actividades:v.actividades,observaciones:v.observaciones,fecha_corte:v.fecha_corte,estado:'borrador',actualizado_en:new Date().toISOString()};
     const db=requireClient();
-
-    const query=r?
-      db.from('pod_reportes')
-        .update(row)
-        .eq('id',r.id)
-        .eq('estado','borrador'):
-      db.from('pod_reportes').insert(row);
-
-    const {data,error}=await query
-      .select('id,estado').single();
-
+    const q=r?db.from('pod_reportes').update(row).eq('id',r.id).eq('estado','borrador'):db.from('pod_reportes').insert(row);
+    const {data,error}=await q.select('id,estado').single();
     if(error)throw error;
-
-    status('formStatus',
-      'Borrador guardado (ID '+data.id+'). Verificando evidencia...'
-    );
-
+    status('formStatus','Borrador guardado (ID '+data.id+'). Guardando documentos y entidades…');
     try{
-      await saveEvidence(data.id);
+      await saveEvidences(data.id);
+      const okAp=await saveAportantes(data.id);
       await loadReport();
-      status('formStatus',
-        'Borrador y evidencia verificados en Supabase. Todavía no son públicos.'
-      );
-    }catch(evError){
-      status('formStatus',
-        'El borrador ID '+data.id+
-        ' se guardó, pero hubo un problema con la evidencia: '+
-        message(evError)+
-        '. Corrige el error y vuelve a guardar.'
-      );
-    }
-
-  }catch(e){
-    status('formStatus','Error al guardar: '+message(e));
-  }finally{
-    setBusy(false);
-  }
+      status('formStatus','Borrador guardado y verificado. Todavía no es público.'+(okAp?'':' Las entidades aportantes quedan pendientes de la migración.'));
+    }catch(evError){status('formStatus','El borrador ID '+data.id+' se guardó, pero hubo un problema con los documentos o las entidades: '+message(evError)+'. Corrige y vuelve a guardar.')}
+  }catch(e){status('formStatus','Error al guardar: '+message(e))}finally{setBusy(false)}
 };
 
 async function publishReport(){
-  if(currentId===null || loadedSnapshot===null){
-    throw Error('Primero recupera un borrador guardado.');
-  }
-
-  if(JSON.stringify(formValues())!==loadedSnapshot){
-    throw Error('Hay cambios sin guardar. Guarda y vuelve a revisar.');
-  }
-
+  if(currentId===null||loadedSnapshot===null)throw Error('Primero recupera un borrador guardado.');
+  if(JSON.stringify(formValues())!==loadedSnapshot)throw Error('Hay cambios sin guardar. Guarda y vuelve a revisar.');
   const r=await findRow();
-
-  if(!r || r.id!==currentId || r.estado!=='borrador'){
-    throw Error('El borrador cambió o ya fue publicado. Recarga el reporte.');
-  }
-
+  if(!r||r.id!==currentId||r.estado!=='borrador')throw Error('El borrador cambió o ya fue publicado. Recarga el reporte.');
   const v=formValues();
-
-  if(!v.fecha_corte || !v.actividades ||
-     v.avance_acumulado===null ||
-     !Number.isFinite(v.avance_acumulado) ||
-     v.avance_acumulado<0){
-    throw Error('Para publicar, completa fecha, avance y actividades.');
-  }
-
-  if((r.avance_acumulado??null)!==v.avance_acumulado ||
-     (r.actividades??null)!==v.actividades ||
-     (r.observaciones??null)!==v.observaciones ||
-     (r.fecha_corte??null)!==v.fecha_corte){
-    throw Error('Los datos guardados cambiaron. Recupera nuevamente el borrador.');
-  }
-
-  const evidencias=await getEvidences(r.id);
-
-  if(!evidencias.length){
-    throw Error('No existe evidencia guardada. Agrega una antes de publicar.');
-  }
-
-  const first=evidencias[0];
-
-  if(first.titulo!==v.evidencia_titulo ||
-     first.url_drive!==v.evidencia_url){
-    throw Error('La evidencia cambió. Recupera el borrador nuevamente.');
-  }
-
-  const resumen=[
-    'REVISIÓN DE PUBLICACIÓN',
-    '',
-    'Indicador: '+$('indicador').selectedOptions[0]?.textContent,
-    'Año: '+v.anio,
-    'Trimestre: '+v.trimestre,
-    'Fecha de corte: '+v.fecha_corte,
-    'Avance acumulado: '+v.avance_acumulado,
-    'Actividades: '+v.actividades,
-    'Observaciones: '+(v.observaciones||'Sin observaciones'),
-    'Evidencia: '+first.titulo,
-    'Enlace: '+first.url_drive,
-    '',
-    'Este reporte quedará disponible para consulta ciudadana.',
-    '¿Has verificado y autorizado su publicación?'
-  ].join('\n');
-
+  if(!v.fecha_corte||!v.actividades||v.avance_acumulado===null||!Number.isFinite(v.avance_acumulado))throw Error('Para publicar, completa fecha de corte, meta, valor alcanzado y actividades.');
+  if((r.avance_acumulado??null)!==v.avance_acumulado||(r.actividades??null)!==v.actividades||(r.observaciones??null)!==v.observaciones||(r.fecha_corte??null)!==v.fecha_corte)throw Error('Los datos guardados cambiaron. Recupera nuevamente el borrador.');
+  const evs=await getEvidences(r.id);
+  if(!evs.length)throw Error('No hay documentos de evidencia guardados. Agrega al menos uno antes de publicar.');
+  if(JSON.stringify(evs.map(e=>({titulo:e.titulo,url_drive:e.url_drive})))!==JSON.stringify(v.evidencias))throw Error('Los documentos cambiaron. Recupera el borrador nuevamente.');
+  const resumen=['REVISIÓN DE PUBLICACIÓN','','Indicador: '+$('indicador').selectedOptions[0]?.textContent,'Periodo: '+v.anio+' · trimestre '+v.trimestre,'Fecha de corte: '+v.fecha_corte,'Avance: '+v.avance_acumulado+' % ('+$('calcText').textContent+')','Actividades: '+v.actividades,'Documentos: '+evs.length,'Entidades aportantes: '+(v.aportantes.gobernacion.length+v.aportantes.aliados.length),'','Este reporte quedará disponible para consulta ciudadana.','¿Has verificado y autorizado su publicación?'].join('\n');
   if(!window.confirm(resumen))return;
-
-  const confirmacion=window.prompt(
-    'Para publicar el reporte escribe exactamente PUBLICAR:'
-  );
-
-  if(confirmacion!=='PUBLICAR'){
-    status('formStatus','Publicación cancelada. El borrador sigue privado.');
-    return;
-  }
-
-  const db=requireClient();
-  const {data,error}=await db.from('pod_reportes')
-    .update({
-      estado:'publicado',
-      fecha_publicacion:new Date().toISOString(),
-      actualizado_en:new Date().toISOString()
-    })
-    .eq('id',r.id)
-    .eq('estado','borrador')
-    .select('id,estado,fecha_publicacion')
-    .maybeSingle();
-
+  if(window.prompt('Para publicar el reporte escribe exactamente PUBLICAR:')!=='PUBLICAR'){status('formStatus','Publicación cancelada. El borrador sigue privado.');return}
+  const {data,error}=await requireClient().from('pod_reportes').update({estado:'publicado',fecha_publicacion:new Date().toISOString(),actualizado_en:new Date().toISOString()}).eq('id',r.id).eq('estado','borrador').select('id,estado,fecha_publicacion').maybeSingle();
   if(error)throw error;
-
-  if(!data || data.estado!=='publicado'){
-    throw Error('No se confirmó la publicación. Comprueba los permisos RLS.');
-  }
-
-  resetPublication();
-  status('formStatus',
-    'REPORTE PUBLICADO CORRECTAMENTE. ID: '+
-    data.id+'. Fecha: '+data.fecha_publicacion+
-    '. Verifica su aparición en el Dashboard público.'
-  );
+  if(!data||data.estado!=='publicado')throw Error('No se confirmó la publicación. Comprueba los permisos RLS.');
+  resetPublication();status('formStatus','REPORTE PUBLICADO CORRECTAMENTE. ID: '+data.id+'. Fecha: '+data.fecha_publicacion+'.');
 }
+$('publish').onclick=async()=>{setBusy(true);try{await publishReport()}catch(e){status('formStatus','No se publicó el reporte: '+message(e))}finally{setBusy(false)}};
 
-$('publish').onclick=async()=>{
-  setBusy(true);
-  try{
-    await publishReport();
-  }catch(e){
-    status('formStatus','No se publicó el reporte: '+message(e));
-  }finally{
-    setBusy(false);
-  }
-};
+calcPct();renderEvidencias();renderAportantes();
 </script>
 </body>
 </html>
