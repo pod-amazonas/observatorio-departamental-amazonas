@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/css/13-geovisor-scroll.css" id="obs21-geovisor-scroll-fix"/>
 <link rel="stylesheet" href="assets/css/14-portada.css"/>
 <link rel="stylesheet" href="assets/css/15-geovisor-publico.css"/>
+<link rel="stylesheet" href="assets/css/16-avance-auditado.css"/>
 </head>
 <body>
 <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
@@ -214,7 +215,7 @@
 <h1>Seguimiento al cumplimiento del POD</h1>
 <p>Explora los 57 indicadores y las metas identificadas en la matriz de seguimiento del Plan de Ordenamiento Departamental del Amazonas.</p>
 </div>
-<span class="pending-pill"><svg><use href="#i-info"></use></svg> Sin resultados oficiales publicados</span>
+<span class="pending-pill"><svg><use href="#i-info"></use></svg> Informe técnico · corte 30 sep 2026 · no oficial</span>
 </div>
 <div class="container obs8-stack obs9-page">
 <div class="obs8-banner">
@@ -232,6 +233,7 @@
 </div>
 <div aria-label="Modo de consulta del módulo" class="obs9-tabs" role="group"><button aria-pressed="true" class="obs9-mode is-selected" id="obs9-public-tab" type="button">Vista ciudadana</button><button aria-pressed="false" class="obs9-mode" hidden="" id="obs9-admin-tab" type="button">Simular panel administrativo</button></div>
 <div id="obs9-public-panel">
+<section id="pod-avance-auditado" aria-label="Cumplimiento auditado del POD"></section>
 <section id="pod-reports-live" aria-labelledby="pod-reports-live-title" style="margin:16px 0 24px;padding:20px;border:1px solid #d6e4db;border-radius:12px;background:#fff">
   <div style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap">
     <div><span style="font-size:12px;font-weight:700;color:#39735a">DATOS OFICIALES PUBLICADOS</span><h2 id="pod-reports-live-title" style="margin:5px 0">Reportes de seguimiento POD</h2></div>
@@ -939,5 +941,7 @@
 </script>
 <script id="obs19-data" src="assets/js/directorio-institucional.js"></script><script defer="" src="v19.js"></script>
 <script defer="" src="assets/js/geovisor-publico58.js"></script><script defer src="assets/js/portada.js"></script>
-<script defer src="pod_reportes_publicos.js"></script></body>
+<script defer src="pod_reportes_publicos.js"></script>
+<script defer src="assets/js/pod_avance_2026.js"></script>
+<script defer src="assets/js/pod_avance_publicado.js"></script></body>
 </html>
