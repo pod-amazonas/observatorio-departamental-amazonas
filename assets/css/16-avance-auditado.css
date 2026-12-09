@@ -1,0 +1,57 @@
+/* Cumplimiento auditado del POD (vista ciudadana) */
+#pod-avance-auditado{margin:16px 0 26px;padding:22px;border:1px solid #d6e4db;border-radius:14px;background:#fff;color:#1f3d2c}
+#pod-avance-auditado h2{margin:6px 0 8px;font-size:1.45rem}
+#pod-avance-auditado .pav-kicker{font-size:12px;font-weight:700;letter-spacing:.04em;color:#2f6b4f}
+#pod-avance-auditado .pav-lead{margin:0 0 8px;line-height:1.6}
+#pod-avance-auditado .pav-warn{margin:0 0 16px;padding:10px 12px;border-left:4px solid #c08a1e;background:#fff8e8;font-size:13px;color:#5b4410}
+#pod-avance-auditado .pav-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#pod-avance-auditado .pav-card{padding:16px;border:1px solid #dde7dd;border-radius:12px;display:flex;flex-direction:column;gap:5px}
+#pod-avance-auditado .pav-card.is-main{background:#f1f8f2;border-color:#9ccaa9}
+#pod-avance-auditado .pav-card small{font-weight:700;color:#3d6450}
+#pod-avance-auditado .pav-card strong{font-size:2rem;line-height:1.1}
+#pod-avance-auditado .pav-card span{font-size:13px;color:#4d6b5b}
+#pod-avance-auditado .pav-track{height:8px;background:#e3ece4;border-radius:20px;overflow:hidden;margin-top:6px;min-width:80px}
+#pod-avance-auditado .pav-track span{display:block;height:100%;background:linear-gradient(90deg,#3b995f,#177044);border-radius:20px}
+#pod-avance-auditado .pav-sub{margin:24px 0 10px;font-size:1.1rem}
+#pod-avance-auditado .pav-apuestas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#pod-avance-auditado .pav-apuesta{padding:14px;border:1px solid #e1eae2;border-radius:12px;display:flex;flex-direction:column;gap:4px}
+#pod-avance-auditado .pav-apuesta span{font-size:13px;font-weight:600}
+#pod-avance-auditado .pav-apuesta strong{font-size:1.5rem}
+#pod-avance-auditado .pav-apuesta small{font-size:12px;color:#4d6b5b}
+#pod-avance-auditado .pav-method{margin-top:18px;padding:12px 16px;border:1px solid #d6e4db;border-radius:12px;background:#f8fbf8}
+#pod-avance-auditado .pav-method summary{cursor:pointer;font-weight:700}
+#pod-avance-auditado .pav-method li{margin:6px 0;line-height:1.55;font-size:14px}
+#pod-avance-auditado .pav-note{font-size:13px;color:#4d6b5b}
+#pod-avance-auditado .pav-filters{display:flex;flex-wrap:wrap;gap:10px}
+#pod-avance-auditado .pav-filters label{flex:1 1 220px;min-width:0;max-width:100%}
+#pod-avance-auditado .pav-filters input,#pod-avance-auditado .pav-filters select{padding:9px 11px;border:1px solid #b9cfc0;border-radius:8px;font:inherit;width:100%;max-width:100%;text-overflow:ellipsis}
+#pod-avance-auditado .pav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#pod-avance-auditado .pav-count{font-size:13px;color:#4d6b5b}
+#pod-avance-auditado .pav-ind{border-top:1px solid #e1eae2}
+#pod-avance-auditado .pav-ind summary{display:grid;grid-template-columns:38px 1fr 120px 110px;gap:12px;align-items:center;padding:12px 4px;cursor:pointer}
+#pod-avance-auditado .pav-ind summary:focus-visible{outline:3px solid #1f7a4c;outline-offset:2px}
+#pod-avance-auditado .pav-num{font-weight:700;color:#2f6b4f}
+#pod-avance-auditado .pav-name b{display:block}
+#pod-avance-auditado .pav-name small{font-size:12px;color:#5a7767}
+#pod-avance-auditado .pav-val strong{font-size:1.05rem}
+#pod-avance-auditado .pav-badge{font-size:12px;font-weight:700;padding:4px 8px;border-radius:20px;text-align:center;background:#eef2ee;color:#3d4d43}
+#pod-avance-auditado .pav-compatible{background:#dff1e4;color:#14562f}
+#pod-avance-auditado .pav-parcial{background:#e7f0fb;color:#1d4c7a}
+#pod-avance-auditado .pav-debil{background:#fdf1dc;color:#7a4b06}
+#pod-avance-auditado .pav-no-compatible{background:#fbe4e1;color:#8a2a1d}
+#pod-avance-auditado .pav-body{padding:4px 8px 16px 50px;font-size:14px;line-height:1.6}
+#pod-avance-auditado .pav-body h4{margin:12px 0 6px;font-size:14px}
+#pod-avance-auditado .pav-tablewrap{overflow-x:auto;max-width:100%}
+#pod-avance-auditado .pav-ind,#pod-avance-auditado .pav-body{min-width:0;max-width:100%}
+#pod-avance-auditado .pav-table{border-collapse:collapse;width:100%;font-size:13px}
+#pod-avance-auditado .pav-table th,#pod-avance-auditado .pav-table td{border-bottom:1px solid #e3ece4;padding:6px 8px;text-align:left;vertical-align:top}
+#pod-avance-auditado .pav-docs a{color:#14562f;font-weight:600}
+#pod-avance-auditado .pav-source{margin-top:18px;font-size:12px;color:#5a7767}
+@media (max-width:720px){
+ #pod-avance-auditado{padding:16px}
+ #pod-avance-auditado .pav-ind summary{grid-template-columns:32px 1fr;}
+ #pod-avance-auditado .pav-val,#pod-avance-auditado .pav-badge{grid-column:2}
+ #pod-avance-auditado .pav-body{padding-left:8px;overflow-wrap:anywhere}
+ #pod-avance-auditado .pav-table{font-size:12px}
+}
+#pod-avance-auditado .pav-docs a,#pod-avance-auditado .pav-source a,#pod-avance-auditado .pav-folder a{display:inline-block;color:#14562f;font-weight:600}
