@@ -11,7 +11,7 @@ for(const w of [1280,390])test(`cumplimiento auditado del POD a ${w}: global, ap
  await page.goto('/#avances-pod');
  const host=page.locator('#pod-avance-auditado');
  await expect(host).toBeVisible();
- await expect(page.locator('#pav-global strong')).toHaveText('15,3 %');
+ await expect(page.locator('#pav-global strong')).toHaveText('22,5 %');
  await expect(host.locator('.pav-apuesta')).toHaveCount(4);
  await expect(host.locator('.pav-ind')).toHaveCount(57);
  const [g,exp]=await page.evaluate(()=>[window.podAvanceApi.global,window.POD_AVANCE_2026.indicadores.reduce((s,x)=>s+x.avance,0)/57]);
@@ -19,8 +19,9 @@ for(const w of [1280,390])test(`cumplimiento auditado del POD a ${w}: global, ap
  await page.locator('#pav-search').fill('Territorios Indígenas registrados');
  await expect(host.locator('.pav-ind')).toHaveCount(1);
  const sum=host.locator('.pav-ind summary').first();await sum.focus();await sum.press('Enter');
- await expect(host.locator('.pav-calc li')).toHaveCount(4);
- await expect(host.locator('.pav-calc li').nth(2)).toContainText('19,8 %');
+ await expect(host.locator('.pav-calc li')).toHaveCount(3);
+ await expect(host.locator('.pav-calc li').nth(0)).toContainText('79,2 %');
+ await expect(host.locator('.pav-calc li').nth(1)).toContainText('39,6 %');
  await expect(host.locator('.pav-ind').first().locator('.pav-res')).not.toHaveCount(0);
  await page.locator('#pav-search').fill('');
  await expect(host.locator('.pav-badge')).toHaveCount(0);

@@ -9,7 +9,7 @@ for(const w of [1280,390])test(`tablero de avances a ${w}: indicadores, apuestas
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/#avances-pod');
  const t=page.locator('#pod-tablero');await expect(t).toBeVisible();
- await expect(t.locator('.tb-kpi strong').first()).toHaveText('15,3 %');
+ await expect(t.locator('.tb-kpi strong').first()).toHaveText('22,5 %');
  const panels=t.locator('.tb-panel');
  await expect(panels.nth(0).locator('.tb-row')).toHaveCount(4);
  await expect(panels.nth(3).locator('.tb-row')).toHaveCount(57);
