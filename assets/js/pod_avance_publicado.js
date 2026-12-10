@@ -28,7 +28,7 @@ put(head,'p','pav-warn','Cifras técnicas calculadas por el equipo del observato
 /* Tarjetas */
 const cards=put(host,'div','pav-cards');
 const card=(label,value,note,main)=>{const c=put(cards,'article','pav-card'+(main?' is-main':''));put(c,'small','',label);put(c,'strong','',value);put(c,'span','',note);return c};
-const g=card('Cumplimiento global del POD',pct(global),'Promedio ponderado de los '+N+' indicadores (cada uno pesa 1/'+N+')',true);g.appendChild(bar(global));g.id='pav-global';
+const g=card('Cumplimiento global del POD',pct(global),'Promedio de los '+N+' indicadores (cada uno pesa 1/'+N+')',true);g.appendChild(bar(global));g.id='pav-global';
 card('Indicadores con aporte verificado',conAporte+' / '+N,'Los demás no tienen acciones del PDD que aporten o sus evidencias no corresponden');
 card('Antes de la auditoría de evidencias',pct(antes),'Diferencia por evidencias parciales, débiles o que no corresponden');
 
@@ -43,7 +43,7 @@ const m=put(host,'details','pav-method');put(m,'summary','','¿Cómo se calcula 
 const ol=put(m,'ol');
 ['Avance de cada acción del PDD: porcentaje de avance físico reportado en el seguimiento (meta ejecutada / meta programada), con un máximo de 100 %.',
  'Avance de cada indicador del PDD: promedio de sus acciones en cada año (2024, 2025 y 2026) y luego promedio de los años con reporte.',
- 'Avance PDD ponderado del indicador POD: promedio de los indicadores del PDD vinculados, con peso 1 si la relación es directa y 0,5 si es parcial. Si todas las relaciones son parciales, el resultado se multiplica por 0,5.',
+ 'Avance del indicador POD según el PDD: promedio simple de los indicadores del PDD que aportan a él. Todas las acciones relacionadas cuentan igual, sea su relación directa o parcial.',
  'Factor de verificación de evidencias: el avance se mantiene cuando los documentos respaldan plenamente lo que mide el indicador (× 1) y se reduce cuando lo respaldan solo en parte (× 0,5 o × 0,25) o no lo respaldan (× 0).',
  'Cumplimiento global: promedio de los '+N+' indicadores del POD, cada uno con el mismo peso (1/'+N+' ≈ '+num(100/N)+' %). Los indicadores sin aporte del PDD cuentan como 0 %. El de cada apuesta es el promedio de sus indicadores.'
 ].forEach(t=>put(ol,'li','',t));
@@ -74,11 +74,10 @@ function detail(x){
  if(x.vinculos.length){
   put(b,'h4','','Acciones del PDD que aportan');
   const tw=put(b,'div','pav-tablewrap');const tb=put(tw,'table','pav-table');const th=put(put(tb,'thead'),'tr');
-  ['Código','Indicador del PDD','Relación','Peso','Avance'].forEach(h=>put(th,'th','',h).scope='col');
-  const bd=put(tb,'tbody');x.vinculos.forEach(v=>{const tr=put(bd,'tr');put(tr,'td','',v.cod);put(tr,'td','',v.indicador);put(tr,'td','',v.relacion);put(tr,'td','',num(v.peso,1));put(tr,'td','',pct(v.avance))});
+  ['Código','Indicador del PDD','Relación','Avance'].forEach(h=>put(th,'th','',h).scope='col');
+  const bd=put(tb,'tbody');x.vinculos.forEach(v=>{const tr=put(bd,'tr');put(tr,'td','',v.cod);put(tr,'td','',v.indicador);put(tr,'td','',v.relacion);put(tr,'td','',pct(v.avance))});
   put(b,'h4','','Cálculo');const c=put(b,'ol','pav-calc');
-  put(c,'li','','Avance PDD ponderado: '+pct(x.avance_pdd_ponderado));
-  put(c,'li','',x.factor_relacion<1?'Todas las relaciones son parciales: × 0,5 = '+pct(x.avance_informe):'Hay al menos una relación directa: × 1 = '+pct(x.avance_informe));
+  put(c,'li','','Promedio de las acciones del PDD: '+(x.vinculos.length>1?'('+x.vinculos.map(v=>num(v.avance*100,1)).join(' + ')+') ÷ '+x.vinculos.length+' = ':'')+pct(x.avance_pdd_ponderado));
   put(c,'li','','Factor de verificación de evidencias: × '+num(x.factor_auditoria)+' = '+pct(x.avance));
   put(c,'li','','Aporte al cumplimiento global: '+pct(x.avance)+' ÷ '+N+' = '+num(x.avance*100/N)+' puntos porcentuales');
  }else put(b,'p','pav-note','Ninguna acción del PDD 2024-2027 aporta a este indicador; cuenta como 0 % en el cumplimiento global.');
